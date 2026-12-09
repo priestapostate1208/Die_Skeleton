@@ -1,11 +1,16 @@
 import turtle
 tim = turtle.Turtle()
+#screen=turtle.Screen()
+#screen.tracer(0)
 side_length=150
 origin_x= -0
-origin_y= 500
+origin_y= 300
 trap_length=side_length/5
 checkerboard_rows_and_columns=5
 tim.speed(0)
+n=5 #this is scalable
+
+
 
 '''Creating a square with the turtle function, with a passed in variable  by the user. '''
 def square(t,side):
@@ -29,26 +34,39 @@ def cubeTab(t,sz,L):
     t.forward(L)
     t.left(120)
 
-def B_square_decoration(t,sz):
+# def B_square_decoration(t,sz):
+#     b_sq_x,b_sq_y=t.pos()
+#     for c in range(3):
+#         for d in range(3):
+#             for e in range(4):
+#                 for sq in range(4): #this the internal repeating square series
+#                     square(t,sz/4)
+#                     t.forward(sz/4)
+#                 t.right(90)
+#             t.forward(sz)
+
+def B_square_decoration(t,sz,n):
     b_sq_x,b_sq_y=t.pos()
-    for c in range(3):
-        for d in range(3):
+    original_heading=t.heading()
+
+    for c in range(n):
+        for d in range(n):
             for e in range(4):
-                for sq in range(4): #this the internal repeating square series
+                for sq in range(4):
                     square(t,sz/4)
                     t.forward(sz/4)
                 t.right(90)
             t.forward(sz)
 
-    
         t.penup()
-        t.back(sz*3)
+        t.back(sz*n)
         t.right(90)
         t.forward(sz)
         t.left(90)
         t.pendown()
-    t.goto(b_sq_x,b_sq_y) #Go back to the square's origin coordinates after decoration.'''
 
+    t.goto(b_sq_x,b_sq_y)
+    t.setheading(original_heading)
 
 
 
@@ -84,7 +102,7 @@ def B_with_tabs(t,sz,L):
     t.forward(sz)
     t.right(90)
     square(t,sz)
-    B_square_decoration(t,sz/3)
+    B_square_decoration(t,sz/n,n)
     t.forward(sz)
     t.right(90)
     cubeTab(t,sz,L)
@@ -168,7 +186,21 @@ tim.forward(2*side_length)
 tim.left(90)
 tim.forward(2*side_length)
 tim.left(90)
+
+#***************************************************
+# This doesn't work when you remove the animation. 
+# B_with_tabs(tim,side_length,trap_length)
+# tim.left(90)
+# tim.backward(side_length)
+#***************************************************
+
 B_with_tabs(tim,side_length,trap_length)
-tim.left(90)
-tim.backward(side_length)
+#x-=side_length
+#y-=side_length
+tim.penup()
+tim.goto(x,y-side_length*2)
+#tim.left(180)
+#print(tim.pos())
+#screen.update()
 turtle.done()
+
