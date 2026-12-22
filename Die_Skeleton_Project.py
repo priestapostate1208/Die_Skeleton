@@ -97,6 +97,23 @@ def C_A_C_with_tabs(t,sz,L):
     square(t,sz)
     cubeTab(t,sz,L)
 
+def inside_C_box_Pattern(t,side_length):
+    t.penup()
+    t.bgcolor="black"
+    colors = ['red', 'yellow', 'green', 'purple', 'blue', 'orange']
+    t.forward(side_length/2)
+    t.left(90)
+    t.forward(side_length/2)
+    t.right(90)
+    t.pendown()
+    for x in range(int(side_length//3)):
+        t.pencolor(colors[x % 6])
+        t.width(x / 100 + 1)
+        t.forward(x)
+        t.left(59)
+    t.penup()
+    t.pencolor('black')
+
 
 def checkerboard(t,sz,n):
     '''Checkerboard function, that colors in a 5x5 box set.'''
@@ -158,38 +175,11 @@ tim.left(90)
 tim.forward(2*side_length)
 tim.left(90)
 
-#***************************************************
-# This doesn't work when you remove the animation. 
-# B_with_tabs(tim,side_length,trap_length)
-# tim.left(90)
-# tim.backward(side_length)
-#***************************************************
-
-def inside_C_box_Pattern(t,side_length):
-    t.penup()
-    t.bgcolor="black"
-    colors = ['red', 'yellow', 'green', 'purple', 'blue', 'orange']
-    t.forward(side_length/2)
-    t.left(90)
-    t.forward(side_length/2)
-    t.right(90)
-    t.pendown()
-    for x in range(int(side_length//3)):
-        t.pencolor(colors[x % 6])
-        t.width(x / 100 + 1)
-        t.forward(x)
-        t.left(59)
-    t.penup()
-    t.pencolor('black')
 
 B_with_tabs(tim,side_length,trap_length)
-#x-=side_length
-#y-=side_length
 tim.penup()
-#tim.stamp()
 tim.goto(x,y)
 tim.left(90)
-#tim.pendown()
 inside_C_box_Pattern(tim,side_length)
 tim.goto(x,y)
 tim.left(90)
@@ -200,13 +190,9 @@ tim.forward(side_length*2)
 inside_C_box_Pattern(tim,side_length)
 tim.goto(origin_x,origin_y)
 tim.setheading(0)
-#center_x = x + sz/2
-#center_y = y + sz/2
 tim.stamp()
 tim.pendown()
-#triangle(tim,side_length)
-#print(tim.pos())
-#tim.left(180)
+
 screen.update()
 turtle.done()
 
